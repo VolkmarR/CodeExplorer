@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Http.Json;
 using CodeExplorer.Index;
 using Microsoft.Extensions.DependencyInjection;
 using ModelContextProtocol.Client;

@@ -6,7 +6,7 @@ freely within the same major and records anything larger here.
 
 ## Server
 
-- **.NET 10** (`net10.0`), one `.slnx`, `Directory.Build.props` carrying `TreatWarningsAsErrors`.
+- **.NET 11** (`net11.0`), one `.slnx`, `Directory.Build.props` carrying `TreatWarningsAsErrors`.
   Current LTS and what the `CodeSearch` proof of concept already targets.
 - **ModelContextProtocol 2.2.0 + ModelContextProtocol.AspNetCore 2.2.0**, Streamable HTTP
   transport, `MapMcp` on the `/projects/{slug}/mcp` route pattern. The SDK's `AddMcp`

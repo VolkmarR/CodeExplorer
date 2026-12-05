@@ -193,7 +193,7 @@ CI's default run produces stays what it was.
 
 It is a [Cake.Sdk](https://cakebuild.net/docs/running-builds/runners/cake-sdk) file-based build:
 `#:sdk Cake.Sdk` at the top of a `.cs` file and no project around it, so the only prerequisite is the
-.NET 10 SDK that builds the app anyway. `build.ps1` bootstraps nothing — there is nothing left to
+.NET 11 SDK that builds the app anyway. `build.ps1` bootstraps nothing — there is nothing left to
 bootstrap — and only passes its arguments to `dotnet run build.cs -- …`, which is the same thing to
 type when you would rather not go through it. `--registry=<name>.azurecr.io` tags the image for a
 registry and `--push` sends it, which is the alternative the Azure guide names to `az acr build`.

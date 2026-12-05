@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Http.Json;
 using CodeExplorer.Control;
 using CodeExplorer.Git;
 using CodeExplorer.Index;

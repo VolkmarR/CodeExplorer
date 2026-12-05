@@ -33,7 +33,7 @@ RUN pnpm exec vp build
 # than written down so that a `docker build` on an arm64 machine gets natives it can load instead of
 # amd64 ones. The project file stays without a RID, which is what keeps a Windows `dotnet build`
 # and `dotnet test` on their own natives.
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 ARG TARGETARCH
 WORKDIR /src
 # .editorconfig is part of the build and not only of the editor: it is where the analyzer severities
@@ -59,7 +59,7 @@ RUN mkdir /data
 # which this application does not miss, since it compares ordinally and never converts a time zone.
 # The natives it does load (DuckDB and its fts extension on libstdc++, libgit2 on OpenSSL) are in
 # the chiseled set, because the .NET runtime needs both itself.
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled
+FROM mcr.microsoft.com/dotnet/aspnet:11.0-resolute-chiseled
 # Where the extension went, and the ephemeral disk ADR-0003 budgets at 8 GiB: clones, indexes,
 # scratch Parquet, the control database and DuckDB's spill files all sit under the data directory, so
 # one path is what an operator mounts and watches. Both are settings, so a deployment can move them.
