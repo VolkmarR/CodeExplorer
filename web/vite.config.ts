@@ -53,6 +53,19 @@ export default defineConfig({
   build: {
     outDir: '../CodeExplorer/wwwroot',
     emptyOutDir: true,
+    // React gets a chunk of its own: about 218 kB that changes only when React is upgraded, so a
+    // browser keeps it cached across releases of the app. Without a group, Rolldown merges every
+    // chunk the first page needs into the entry, one ~600 kB file that a release re-downloads whole
+    // and that trips Vite's 500 kB chunk warning. The startup total is the same either way.
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'react', test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+          ],
+        },
+      },
+    },
   },
   lint: {
     // routeTree.gen.ts is written by the router plugin on every run; linting it would only ever
