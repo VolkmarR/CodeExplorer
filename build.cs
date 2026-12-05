@@ -1,4 +1,4 @@
-#:sdk Cake.Sdk@6.3.0
+#:sdk Cake.Sdk@7.0.0
 
 // Packages the three deployments `docs/deployment/` describes, from one checkout:
 //
