@@ -181,11 +181,11 @@ public sealed class StdioProxy : IDisposable
             // Safe to swallow: it is answered on the request below and reported in full on standard
             // error, which is where a client keeps a server's log.
             failure = $"The proxy could not forward {method ?? "a response"} to CodeExplorer: {ex.Message}";
-            await _diagnostics.WriteLineAsync($"codeexplorer proxy: {ex}");
+            await _diagnostics.WriteLineAsync($"codeexplorer proxy: {ex}", cancellationToken);
         }
 
         if (failure is null) return;
-        await _diagnostics.WriteLineAsync($"codeexplorer proxy: {method ?? "response"}: {failure}");
+        await _diagnostics.WriteLineAsync($"codeexplorer proxy: {method ?? "response"}: {failure}", cancellationToken);
         if (IsRequest(message))
             await WriteAsync(ErrorReply(message["id"]?.DeepClone(), ProxyErrorCode, failure), cancellationToken);
     }
@@ -322,7 +322,7 @@ public sealed class StdioProxy : IDisposable
     {
         if (Parse(payload) is not { } message)
         {
-            await _diagnostics.WriteLineAsync("codeexplorer proxy: the server sent an event that is not a JSON-RPC message; it was dropped.");
+            await _diagnostics.WriteLineAsync("codeexplorer proxy: the server sent an event that is not a JSON-RPC message; it was dropped.", cancellationToken);
             return;
         }
 
@@ -358,7 +358,7 @@ public sealed class StdioProxy : IDisposable
 
             var initialized = new JsonObject { ["jsonrpc"] = "2.0", ["method"] = "notifications/initialized" };
             using (await PostAsync(initialized, "notifications/initialized", _sessionId, cancellationToken))
-                await _diagnostics.WriteLineAsync("codeexplorer proxy: the server had lost the session; it was renewed.");
+                await _diagnostics.WriteLineAsync("codeexplorer proxy: the server had lost the session; it was renewed.", cancellationToken);
             return null;
         }
         finally

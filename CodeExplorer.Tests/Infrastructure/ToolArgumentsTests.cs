@@ -11,12 +11,11 @@ namespace CodeExplorer.Tests;
 /// </summary>
 public sealed class ToolArgumentsTests
 {
-    private static readonly JsonElement Schema = JsonDocument.Parse(
-        """{"type":"object","properties":{"query":{"type":"string"},"context":{"type":"integer"}},"required":["query"]}""")
-        .RootElement;
+    private static readonly JsonElement Schema = JsonElement.Parse(
+        """{"type":"object","properties":{"query":{"type":"string"},"context":{"type":"integer"}},"required":["query"]}""");
 
     private static Dictionary<string, JsonElement> Arguments(params string[] names) =>
-        names.ToDictionary(name => name, _ => JsonDocument.Parse("1").RootElement, StringComparer.Ordinal);
+        names.ToDictionary(name => name, _ => JsonElement.Parse("1"), StringComparer.Ordinal);
 
     [Fact]
     public void A_clean_call_has_no_stray_names_and_builds_no_lists_to_say_so()
@@ -52,7 +51,7 @@ public sealed class ToolArgumentsTests
     [Fact]
     public void Every_name_is_stray_at_a_tool_that_declares_no_properties()
     {
-        var none = JsonDocument.Parse("""{"type":"object"}""").RootElement;
+        var none = JsonElement.Parse("""{"type":"object"}""");
 
         Assert.Equal(["query"], ToolArguments.Stray(Arguments("query"), none));
         Assert.Null(ToolArguments.Stray(null, none));

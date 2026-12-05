@@ -19,7 +19,7 @@ most likely to meet.
 
 On the server:
 
-- **The ASP.NET Core 10 Hosting Bundle**, which installs the runtime and the ASP.NET Core Module that
+- **The ASP.NET Core 11 Hosting Bundle**, which installs the runtime and the ASP.NET Core Module that
   lets IIS host the app. Install it after IIS, and run `iisreset` afterwards; installed before IIS it
   does not register the module.
 - **The Microsoft Visual C++ 2015–2022 redistributable (x64).** The bundled `duckdb.dll` is a native
@@ -31,7 +31,7 @@ On the server:
 
 On a build machine — which can be the server, but does not have to be:
 
-- The .NET 10 SDK, and Node 24 with pnpm through corepack, because the UI is a `vite-plus` build that
+- The .NET 11 SDK, and Node 24 with pnpm through corepack, because the UI is a `vite-plus` build that
   runs outside msbuild and nothing in the .NET build produces it.
 - **Windows, and outbound access.** Not because the app needs either — the publish is portable and
   builds anywhere — but because of the extension in section 2: it is stamped with the platform that

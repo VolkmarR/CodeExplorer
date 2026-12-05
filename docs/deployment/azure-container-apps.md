@@ -24,7 +24,7 @@ verification section at the end as part of the deployment rather than as an opti
 ## Before you start
 
 - The Azure CLI, signed in, with the `containerapp` extension: `az extension add --name containerapp`.
-- Docker, to build the image — and the .NET 10 SDK if you drive it through `build.cs` rather than
+- Docker, to build the image — and the .NET 11 SDK if you drive it through `build.cs` rather than
   calling `docker` yourself. Neither is needed for the `az acr build` in section 2, which builds in
   ACR Tasks. The build needs the network — the `fts` bake is deliberately the one step that fails
   the build rather than degrading at runtime (ADR-0004, #14).
