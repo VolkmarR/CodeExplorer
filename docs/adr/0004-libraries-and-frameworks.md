@@ -15,7 +15,8 @@ freely within the same major and records anything larger here.
   challenge and answers any path under that prefix, deriving the resource URL from it. That is the
   path-scoped behaviour ADR-0002 requires, verified by decompiling 2.2.0; `OnResourceMetadataRequest`
   is where an unknown slug becomes a 404.
-- **DuckDB.NET.Data.Full 1.5.5** and **LibGit2Sharp 0.32.0**, as ADR-0003 verified. LibGit2Sharp
+- **DuckDB.NET.Data.Full 2.0.1**, moved from the 1.5 line on 2026-12-26 (see "The move to DuckDB 2.0"
+  below), and **LibGit2Sharp 0.32.0**, both as ADR-0003 verified, DuckDB on 1.5.5. LibGit2Sharp
   does not expose libgit2's server timeouts, so `Git/TransferStallLimit.cs` calls the bundled native
   library by its hashed name (`git2-5853918`) with libgit2 1.9's option numbers (#231): a LibGit2Sharp
   bump changes that name and must re-check those numbers. Every direct libgit2 call, that one
@@ -182,6 +183,24 @@ written as though it were true always.
 - **Switching it on under scale to zero is worse than leaving it off.** Wakes are frequent there, and
   warming every project on each one is exactly the cost lazy attach was built to avoid: an off-hours
   wake would pay for everyone's restore rather than one project's. It is for `minReplicas` at one.
+
+## The move to DuckDB 2.0, on 2026-12-26
+
+DuckDB.NET.Data.Full moved from 1.5.6.1 to 2.0.1. What it asked of this code, and what it asks of a
+deployment:
+
+- **There is no way back once it has written.** 2.0 reads and writes the files 1.5 made and leaves
+  them in their format, but every file it creates is in one 1.5 refuses to open. The durable backup
+  of the control database is such a file: it is copied into a new database after each write, so after
+  the first project, repository or credential saved on 2.0, a replica that starts on 1.5 with an
+  empty disk fails at startup. Keep a copy of `control/control.duckdb` from the durable store before
+  deploying 2.0. The project indexes need none, because they are restored from Parquet.
+- **Lambdas are written `lambda v: …`.** The arrow form is off by default in 2.0 and gone in 2.1.
+- **The JSON profile has another shape**, which the query-plan switch writes as DuckDB hands it over:
+  `query.total_time` was `latency`, the operators sit in the `operator` array, and each one's
+  `intermediate_rows` was `operator_cardinality`.
+- **Nothing answered differently.** Twenty reads of a 33,000-file project gave byte-identical answers
+  on 1.5.6.1, on an index 2.0.1 built and on the 1.5 file opened by 2.0.1.
 
 ## Consequences
 
