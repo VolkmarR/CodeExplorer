@@ -7,13 +7,15 @@
         <PackageReference Include="Azure.Storage.Blobs" Version="12.30.2"/>
         <PackageReference Include="DuckDB.NET.Data.Full" Version="1.5.6.1"/>
         <PackageReference Include="LibGit2Sharp" Version="0.32.0"/>
-        <PackageReference Include="Microsoft.Identity.Web" Version="4.18.0" />
-        <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.4.1"/>
-        <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.21.0" />
-        <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.21.0" />
-        <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.21.0" />
-        <PackageReference Include="OpenTelemetry.Instrumentation.Http" Version="1.21.0" />
-        <PackageReference Include="OpenTelemetry.Instrumentation.Runtime" Version="1.21.0" />
+        <!-- Pinned above the 10.0.2 Microsoft.IdentityModel.Tokens brings in (GHSA-jhxf-6qff-p2jg). Drop once a Microsoft.Identity.Web release references 10.0.16, 11.0.1 or later. -->
+        <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1"/>
+        <PackageReference Include="Microsoft.Identity.Web" Version="4.19.0" />
+        <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.5.0"/>
+        <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.22.0" />
+        <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.22.0" />
+        <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.22.0" />
+        <PackageReference Include="OpenTelemetry.Instrumentation.Http" Version="1.22.0" />
+        <PackageReference Include="OpenTelemetry.Instrumentation.Runtime" Version="1.22.0" />
     </ItemGroup>
 
     <ItemGroup>
