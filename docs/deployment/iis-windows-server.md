@@ -82,8 +82,8 @@ and what follows is the same two commands by hand.
 
 This step has no equivalent in the container guide because the image does it during its own build,
 and its result cannot be reused: a DuckDB extension is stamped with the version and the platform of
-the build that will load it, so the image's copy is `v1.5.5/linux_amd64` and a Windows host needs
-`v1.5.5/windows_amd64`. Run the published application's install switch on a Windows machine with
+the build that will load it, so the image's copy is `v2.0.1/linux_amd64` and a Windows host needs
+`v2.0.1/windows_amd64`. Run the published application's install switch on a Windows machine with
 network access — the same binaries that will serve, for the same reason the image builds it from the
 published app rather than downloading it some other way:
 
@@ -93,7 +93,7 @@ dotnet CodeExplorer.dll --install-fts C:\CodeExplorer\duckdb\extensions
 ```
 
 It installs and exits. You should find
-`C:\CodeExplorer\duckdb\extensions\v1.5.5\windows_amd64\fts.duckdb_extension`.
+`C:\CodeExplorer\duckdb\extensions\v2.0.1\windows_amd64\fts.duckdb_extension`.
 
 Then pin the engine, as the image does, by setting `Index:ExtensionDirectory` to that path and
 `Index:SearchEngine` to `Fts` in the next section. The pin is the point: left at `Auto`, an extension
@@ -102,7 +102,7 @@ differently and raises nothing an operator would see (#14). Pinned, the same fau
 startup.
 
 If the server has no outbound access at all, run the install on another Windows machine with the same
-published output and copy the `v1.5.5\windows_amd64` folder across.
+published output and copy the `v2.0.1\windows_amd64` folder across.
 
 ## 3. The application pool
 

@@ -435,16 +435,16 @@ public sealed class CommitTests(CommitFixture fixture) : IClassFixture<CommitFix
             .Single(file => File.ReadAllText(file).Contains("$r = paged", StringComparison.Ordinal));
         using var profile = JsonDocument.Parse(File.ReadAllText(
             dump.Replace(".sql.txt", ".json", StringComparison.Ordinal)));
-        var aggregate = Assert.Single(Operators(profile.RootElement),
-            op => op.GetProperty("operator_type").GetString()!.EndsWith("GROUP_BY", StringComparison.Ordinal));
+        var aggregate = Assert.Single(Operators(profile.RootElement.GetProperty("operator")[0]),
+            op => op.GetProperty("type").GetString()!.EndsWith("GROUP_BY", StringComparison.Ordinal));
         Assert.Equal(1, Assert.Single(aggregate.GetProperty("children").EnumerateArray())
-            .GetProperty("operator_cardinality").GetInt64());
+            .GetProperty("intermediate_rows").GetInt64());
     }
 
     /// <summary>Every operator of a DuckDB JSON profile, depth first.</summary>
     private static IEnumerable<JsonElement> Operators(JsonElement node)
     {
-        if (node.TryGetProperty("operator_type", out _)) yield return node;
+        if (node.TryGetProperty("type", out _)) yield return node;
         if (!node.TryGetProperty("children", out var children)) yield break;
         foreach (var child in children.EnumerateArray())
         foreach (var op in Operators(child))

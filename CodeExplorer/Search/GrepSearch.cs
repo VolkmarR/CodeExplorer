@@ -213,7 +213,7 @@ public sealed partial class GrepSearch(IndexReaders readers, IConfiguration conf
     {
         var connection = index.Connection;
         // Match parameters and file-filter parameters are kept apart so the "without filters" recount
-        // below carries only what it references. Nothing would reject the extras — DuckDB.NET 1.5.5
+        // below carries only what it references. Nothing would reject the extras — DuckDB.NET
         // skips a named parameter the statement does not use — but a recount that shows its whole
         // input is easier to read.
         var matchParameters = new List<DuckDBParameter>();
@@ -426,7 +426,7 @@ public sealed partial class GrepSearch(IndexReaders readers, IConfiguration conf
         string matchCount = wholeWord
             ? """
               CASE WHEN regexp_matches(content, $q, $flags)
-                   THEN len(list_filter(regexp_extract_all(content, $words, 2, $flags), v -> v <> '')) ELSE 0 END
+                   THEN len(list_filter(regexp_extract_all(content, $words, 2, $flags), lambda v: v <> '')) ELSE 0 END
               """
             : "len(regexp_extract_all(content, $q, 0, $flags))";
         string literalFilter = LiteralPrefilter(query, request.CaseSensitive, matchParameters);

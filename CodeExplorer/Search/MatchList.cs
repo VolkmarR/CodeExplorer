@@ -160,7 +160,7 @@ public sealed class MatchList(IndexReaders readers, IConfiguration configuration
         await using (var command = connection.Query($"""
                                                      WITH extracted AS (
                                                          SELECT l.file_id,
-                                                                unnest(list_filter(regexp_extract_all(l.content, $extract, {groupLiteral}, $flags), v -> v <> '')) AS value
+                                                                unnest(list_filter(regexp_extract_all(l.content, $extract, {groupLiteral}, $flags), lambda v: v <> '')) AS value
                                                          FROM lines l JOIN files f USING (file_id)
                                                          WHERE {PatternQuery.LineMatch}{fileFilter}),
                                                      grouped AS (

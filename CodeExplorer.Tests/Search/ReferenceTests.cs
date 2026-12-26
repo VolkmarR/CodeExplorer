@@ -212,8 +212,8 @@ public sealed class ReferenceTests : IDisposable
         // read `lines` twice inside it. The profile is what says how often the table was read.
         using var profile = JsonDocument.Parse(File.ReadAllText(
             dump.Replace(".sql.txt", ".json", StringComparison.Ordinal)));
-        Assert.Single(Operators(profile.RootElement), op =>
-            op.GetProperty("operator_type").GetString() == "TABLE_SCAN"
+        Assert.Single(Operators(profile.RootElement.GetProperty("operator")[0]), op =>
+            op.GetProperty("type").GetString() == "TABLE_SCAN"
             && op.GetProperty("extra_info").GetProperty("Table").GetString()!.EndsWith(".lines",
                 StringComparison.Ordinal));
     }
@@ -221,7 +221,7 @@ public sealed class ReferenceTests : IDisposable
     /// <summary>Every operator of a DuckDB JSON profile, depth first.</summary>
     private static IEnumerable<JsonElement> Operators(JsonElement node)
     {
-        if (node.TryGetProperty("operator_type", out _)) yield return node;
+        if (node.TryGetProperty("type", out _)) yield return node;
         if (!node.TryGetProperty("children", out var children)) yield break;
         foreach (var child in children.EnumerateArray())
         foreach (var op in Operators(child))
